@@ -1,0 +1,472 @@
+<h2 class="sr-only">SideKit hero section — minimal editorial cover sheet declaring the next site to be built.</h2>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=Inter+Tight:wght@200;300;400;500;600;700;800;900&display=swap');
+
+  .sk-hero {
+    --ink: #f1efe9;
+    --ink-dim: #6e6b65;
+    --ink-faint: #3a3835;
+    --paper: #0b0a08;
+    --paper-2: #131210;
+    --accent: #c97058;
+    --rule: rgba(241, 239, 233, 0.18);
+    --rule-strong: rgba(241, 239, 233, 0.85);
+
+    font-family: 'Inter Tight', sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    padding: 32px 56px 44px;
+    border-radius: var(--border-radius-lg);
+    position: relative;
+    overflow: hidden;
+    min-height: 720px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sk-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('hero-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.5;
+    z-index: 1;
+  }
+
+  .sk-hero > * { position: relative; z-index: 3; }
+
+  /* ===== TOP BAR ===== */
+  .sk-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--rule-strong);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+
+  .sk-classified {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sk-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px rgba(201, 112, 88, 0.6);
+    animation: sk-pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes sk-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  .sk-brand-est {
+    color: var(--ink);
+    letter-spacing: 0.18em;
+    font-weight: 500;
+  }
+
+  .sk-brand-est .sep {
+    display: inline-block;
+    margin: 0 10px;
+    color: var(--ink-faint);
+  }
+
+  /* Nav */
+  .sk-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .sk-nav a {
+    color: var(--ink-dim);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    transition: color 0.3s ease;
+    position: relative;
+    padding: 4px 0;
+  }
+
+  .sk-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background: var(--ink);
+    transition: width 0.3s ease;
+  }
+
+  .sk-nav a:hover {
+    color: var(--ink);
+  }
+
+  .sk-nav a:hover::after {
+    width: 100%;
+  }
+
+  .sk-nav-cta {
+    color: var(--ink) !important;
+    border: 1px solid var(--rule-strong);
+    padding: 9px 16px !important;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .sk-nav-cta::after { display: none !important; }
+
+  .sk-nav-cta:hover {
+    background: var(--ink);
+    color: var(--paper) !important;
+  }
+
+  /* ===== HERO MAIN ===== */
+  .sk-main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: end;
+    padding: 100px 0 64px;
+  }
+
+  .sk-headline-block {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  /* Eyebrow above heading */
+  .sk-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+
+  .sk-eyebrow .bar {
+    width: 36px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .sk-eyebrow .file-no {
+    color: var(--accent);
+  }
+
+  /* Main heading */
+  .sk-heading {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 188px;
+    line-height: 0.86;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin: 0;
+    font-style: italic;
+  }
+
+  .sk-heading .bracket {
+    color: var(--ink-faint);
+    font-style: normal;
+    font-weight: 200;
+    font-family: 'Inter Tight', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .sk-heading .yours {
+    display: inline-block;
+  }
+
+  .sk-heading .next {
+    display: inline-block;
+    position: relative;
+  }
+
+  .sk-heading .period {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  /* Sub-headline */
+  .sk-sub {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    max-width: 620px;
+  }
+
+  .sk-sub-bracket {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ink-faint);
+    font-size: 22px;
+    font-weight: 300;
+  }
+
+  .sk-sub-text {
+    font-family: 'Instrument Serif', serif;
+    font-size: 26px;
+    line-height: 1.35;
+    color: var(--ink);
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+
+  /* Right column — secondary accent SIDEKIT */
+  .sk-accent-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 28px;
+    padding-bottom: 8px;
+  }
+
+  .sk-vertical-mark {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    padding-bottom: 24px;
+    border-right: 1px solid var(--rule);
+    padding-right: 14px;
+  }
+
+  .sk-secondary-accent {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 800;
+    font-size: 96px;
+    letter-spacing: -0.055em;
+    line-height: 0.85;
+    color: var(--ink);
+    margin: 0;
+    text-align: right;
+    -webkit-text-stroke: 1px var(--ink);
+    color: transparent;
+    transition: color 0.5s ease;
+  }
+
+  .sk-hero:hover .sk-secondary-accent {
+    color: var(--ink);
+  }
+
+  .sk-accent-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+
+  .sk-accent-meta .v {
+    color: var(--ink);
+    letter-spacing: 0.12em;
+  }
+
+  /* ===== BOTTOM RAIL ===== */
+  .sk-rail {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr auto;
+    gap: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule-strong);
+    align-items: center;
+  }
+
+  .sk-rail-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sk-rail-key {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.26em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+
+  .sk-rail-val {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+    font-weight: 400;
+  }
+
+  .sk-rail-val.serif {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 16px;
+  }
+
+  /* CTA on rail */
+  .sk-rail-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 22px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid var(--ink);
+  }
+
+  .sk-rail-cta:hover {
+    background: var(--accent);
+    color: var(--ink);
+    border-color: var(--accent);
+  }
+
+  .sk-rail-cta .arrow {
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+
+  .sk-rail-cta:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  /* ===== ENTRY ANIMATIONS ===== */
+  @keyframes sk-rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes sk-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .sk-topbar { animation: sk-fade 0.8s ease both; }
+  .sk-eyebrow { animation: sk-rise 0.9s ease both; animation-delay: 0.15s; }
+  .sk-heading .yours { animation: sk-rise 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: 0.3s; display: inline-block; }
+  .sk-heading .next { animation: sk-rise 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: 0.5s; display: inline-block; }
+  .sk-sub { animation: sk-rise 1s ease both; animation-delay: 0.75s; }
+  .sk-accent-col { animation: sk-fade 1.2s ease both; animation-delay: 0.55s; }
+  .sk-rail { animation: sk-rise 1s ease both; animation-delay: 0.95s; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .sk-hero { padding: 24px 28px 32px; min-height: 600px; }
+    .sk-nav { display: none; }
+    .sk-main { grid-template-columns: 1fr; padding: 64px 0 48px; gap: 32px; }
+    .sk-heading { font-size: 92px; }
+    .sk-sub-text { font-size: 20px; }
+    .sk-secondary-accent { font-size: 56px; text-align: left; }
+    .sk-accent-col { align-items: flex-start; }
+    .sk-vertical-mark { display: none; }
+    .sk-rail { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .sk-rail-cta { grid-column: 1 / -1; justify-content: center; }
+  }
+</style>
+
+<div class="sk-hero">
+
+  <!-- ===== TOP BAR / NAV ===== -->
+  <div class="sk-topbar">
+    <div class="sk-classified">
+      <span class="sk-dot"></span>
+      <span>[Classified // Eyes Only]</span>
+    </div>
+    <div class="sk-brand-est">
+      SideKit<span class="sep">//</span>Est.&nbsp;2024
+    </div>
+    <nav class="sk-nav">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact" class="sk-nav-cta">Brief Us →</a>
+    </nav>
+  </div>
+
+  <!-- ===== MAIN ===== -->
+  <div class="sk-main">
+
+    <div class="sk-headline-block">
+      <div class="sk-eyebrow">
+        <span class="bar"></span>
+        <span>File No.</span>
+        <span class="file-no">#0xA77E-2C</span>
+        <span>// Dossier 01</span>
+      </div>
+
+      <h1 class="sk-heading">
+        <span class="yours"><span class="bracket">[</span>Yours</span> <span class="next">Next<span class="period">.</span><span class="bracket">]</span></span>
+      </h1>
+
+      <div class="sk-sub">
+        <span class="sk-sub-bracket">[</span>
+        <span class="sk-sub-text">Sites that sell while you sleep.</span>
+        <span class="sk-sub-bracket">]</span>
+      </div>
+    </div>
+
+    <div class="sk-accent-col">
+      <div class="sk-vertical-mark">Cover Sheet // Issue 01</div>
+      <h2 class="sk-secondary-accent">SIDEKIT</h2>
+      <div class="sk-accent-meta">
+        <span>[Operator]</span>
+        <span class="v">Pune // IN</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== BOTTOM RAIL ===== -->
+  <div class="sk-rail">
+    <div class="sk-rail-cell">
+      <span class="sk-rail-key">[Specialism]</span>
+      <span class="sk-rail-val serif">Conversion-grade websites</span>
+    </div>
+    <div class="sk-rail-cell">
+      <span class="sk-rail-key">[Engagement]</span>
+      <span class="sk-rail-val">One-time builds. No retainers.</span>
+    </div>
+    <div class="sk-rail-cell">
+      <span class="sk-rail-key">[Availability]</span>
+      <span class="sk-rail-val">2 slots // May 2026</span>
+    </div>
+    <a class="sk-rail-cta" href="#contact">
+      Initiate Brief <span class="arrow">→</span>
+    </a>
+  </div>
+
+</div>

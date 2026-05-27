@@ -1,0 +1,471 @@
+<h2 class="sr-only">SideKit engagements section — four depths of conversion-grade website work.</h2>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=Inter+Tight:wght@200;300;400;500;600;700;800;900&display=swap');
+
+  .sk-eng {
+    --ink: #f1efe9;
+    --ink-dim: #6e6b65;
+    --ink-faint: #3a3835;
+    --paper: #0b0a08;
+    --paper-2: #131210;
+    --accent: #c97058;
+    --rule: rgba(241, 239, 233, 0.18);
+    --rule-strong: rgba(241, 239, 233, 0.85);
+
+    font-family: 'Inter Tight', sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    padding: 80px 56px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ===== SECTION HEADER ===== */
+  .sk-eng-header {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--rule-strong);
+    margin-bottom: 0;
+  }
+
+  .sk-eng-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sk-eng-filetag {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+
+  .sk-eng-filetag .bar {
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .sk-eng-filetag .file-no {
+    color: var(--accent);
+  }
+
+  .sk-eng-section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+
+  .sk-eng-headline {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 72px;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .sk-eng-headline .period {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .sk-eng-sub {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-dim);
+    margin-top: 24px;
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  .sk-eng-sub strong {
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  /* ===== ENGAGEMENT CARDS ===== */
+  .sk-eng-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sk-eng-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 1.2fr auto;
+    text-decoration: none;
+    color: inherit;
+    gap: 48px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .sk-eng-row:last-child { border-bottom: 1px solid var(--rule-strong); }
+
+  .sk-eng-row::before {
+    content: '';
+    position: absolute;
+    left: -56px;
+    right: -56px;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(241, 239, 233, 0.02), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .sk-eng-row:hover::before { opacity: 1; }
+
+
+
+  .sk-eng-row:hover .sk-eng-arrow {
+    transform: translateX(8px);
+    color: var(--accent);
+  }
+
+  /* Index number */
+  .sk-eng-index {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--ink-faint);
+    padding-top: 8px;
+  }
+
+  .sk-eng-index .num {
+    display: block;
+    font-family: 'Instrument Serif', serif;
+    font-size: 28px;
+    color: var(--ink-dim);
+    font-style: italic;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+
+  /* Title column */
+  .sk-eng-title-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sk-eng-title {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0;
+    font-style: normal;
+    transition: color 0.75s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+
+  /* Italic version fades in as a pseudo overlay */
+  .sk-eng-title::after {
+    content: attr(data-title);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-style: italic;
+    color: var(--accent);
+    opacity: 0;
+    transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .sk-eng-row:hover .sk-eng-title {
+    color: transparent;
+  }
+
+  .sk-eng-row:hover .sk-eng-title::after {
+    opacity: 1;
+  }
+
+  .sk-eng-codename {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+
+  .sk-eng-codename .key { color: var(--ink-faint); }
+
+  /* Description column */
+  .sk-eng-desc-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 6px;
+  }
+
+  .sk-eng-desc {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-dim);
+    font-weight: 300;
+    max-width: 440px;
+  }
+
+  .sk-eng-desc strong {
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .sk-eng-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding-top: 4px;
+  }
+
+  .sk-eng-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    position: relative;
+    padding-left: 14px;
+  }
+
+  .sk-eng-tag::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  /* Arrow column */
+  .sk-eng-arrow-col {
+    padding-top: 16px;
+  }
+
+  .sk-eng-arrow {
+    font-family: 'Instrument Serif', serif;
+    font-size: 32px;
+    color: var(--ink-faint);
+    transition: all 0.4s ease;
+    display: inline-block;
+    line-height: 1;
+  }
+
+  /* ===== FOOTER NOTE ===== */
+  .sk-eng-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+
+  .sk-eng-footer .accent { color: var(--accent); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .sk-eng { padding: 56px 28px 72px; }
+    .sk-eng-header { grid-template-columns: 1fr; gap: 32px; }
+    .sk-eng-headline { font-size: 44px; }
+    .sk-eng-row {
+      grid-template-columns: 48px 1fr auto;
+      gap: 20px;
+      padding: 28px 0;
+    }
+    .sk-eng-desc-col {
+      grid-column: 1 / -1;
+      padding-left: 48px;
+      padding-top: 12px;
+    }
+    .sk-eng-title { font-size: 30px; }
+    .sk-eng-index .num { font-size: 22px; }
+    .sk-eng-arrow { font-size: 24px; }
+    .sk-eng-footer { flex-direction: column; gap: 12px; align-items: flex-start; }
+  }
+
+  /* ===== ENTRY ANIMATIONS ===== */
+  @keyframes sk-eng-rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .sk-eng-header { animation: sk-eng-rise 0.9s ease both; }
+  .sk-eng-row:nth-child(1) { animation: sk-eng-rise 0.8s ease both; animation-delay: 0.1s; }
+  .sk-eng-row:nth-child(2) { animation: sk-eng-rise 0.8s ease both; animation-delay: 0.2s; }
+  .sk-eng-row:nth-child(3) { animation: sk-eng-rise 0.8s ease both; animation-delay: 0.3s; }
+  .sk-eng-row:nth-child(4) { animation: sk-eng-rise 0.8s ease both; animation-delay: 0.4s; }
+  .sk-eng-footer { animation: sk-eng-rise 0.8s ease both; animation-delay: 0.5s; }
+</style>
+
+<div class="sk-eng">
+
+  <!-- HEADER -->
+  <div class="sk-eng-header">
+    <div class="sk-eng-meta">
+      <div class="sk-eng-filetag">
+        <span class="bar"></span>
+        <span>File No.</span>
+        <span class="file-no">#0xA77E-2D</span>
+        <span>// Dossier 03</span>
+      </div>
+      <span class="sk-eng-section-num">[Section 03 // Engagements]</span>
+    </div>
+    <div>
+      <h2 class="sk-eng-headline">
+        Four depths.<br>
+        One specialism<span class="period">.</span>
+      </h2>
+      <p class="sk-eng-sub">
+        We don't do everything. We do <strong>websites that convert</strong> — engineered in four depths depending on what your business actually needs. No retainers. No scope creep. No agency theater.
+      </p>
+    </div>
+  </div>
+
+  <!-- ENGAGEMENT ROWS -->
+  <div class="sk-eng-list">
+
+    <!-- 01 -->
+    <a href="#engagement-01" class="sk-eng-row">
+      <div class="sk-eng-index">
+        <span class="num">01</span>
+        <span>[Tier I]</span>
+      </div>
+      <div class="sk-eng-title-col">
+        <h3 class="sk-eng-title" data-title="The Landing Page">The Landing Page</h3>
+        <span class="sk-eng-codename"><span class="key">Codename //</span> Sniper</span>
+      </div>
+      <div class="sk-eng-desc-col">
+        <p class="sk-eng-desc">
+          A single conversion-grade page built around <strong>one offer, one audience, one action</strong>. For product launches, lead magnets, or paid-traffic campaigns that need to convert immediately.
+        </p>
+        <div class="sk-eng-tags">
+          <span class="sk-eng-tag">Conversion Copywriting</span>
+          <span class="sk-eng-tag">CRO Layout</span>
+          <span class="sk-eng-tag">Mobile-first</span>
+          <span class="sk-eng-tag">7-day delivery</span>
+        </div>
+      </div>
+      <div class="sk-eng-arrow-col">
+        <span class="sk-eng-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- 02 -->
+    <a href="#engagement-02" class="sk-eng-row">
+      <div class="sk-eng-index">
+        <span class="num">02</span>
+        <span>[Tier II]</span>
+      </div>
+      <div class="sk-eng-title-col">
+        <h3 class="sk-eng-title" data-title="The Conversion Site">The Conversion Site</h3>
+        <span class="sk-eng-codename"><span class="key">Codename //</span> Operator</span>
+      </div>
+      <div class="sk-eng-desc-col">
+        <p class="sk-eng-desc">
+          A full website built for businesses with multiple offers and a real sales process. <strong>Designed to qualify, nurture, and close</strong> — not just look pretty.
+        </p>
+        <div class="sk-eng-tags">
+          <span class="sk-eng-tag">Multi-page Architecture</span>
+          <span class="sk-eng-tag">Lead Capture</span>
+          <span class="sk-eng-tag">Custom Sections</span>
+          <span class="sk-eng-tag">CMS-ready</span>
+        </div>
+      </div>
+      <div class="sk-eng-arrow-col">
+        <span class="sk-eng-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- 03 -->
+    <a href="#engagement-03" class="sk-eng-row">
+      <div class="sk-eng-index">
+        <span class="num">03</span>
+        <span>[Tier III]</span>
+      </div>
+      <div class="sk-eng-title-col">
+        <h3 class="sk-eng-title" data-title="The Brand Build">The Brand Build</h3>
+        <span class="sk-eng-codename"><span class="key">Codename //</span> Architect</span>
+      </div>
+      <div class="sk-eng-desc-col">
+        <p class="sk-eng-desc">
+          Identity system <em>plus</em> the website that ships with it. For founders launching from zero who need a <strong>complete brand presence</strong>, not patchwork.
+        </p>
+        <div class="sk-eng-tags">
+          <span class="sk-eng-tag">Visual Identity</span>
+          <span class="sk-eng-tag">Logo & Typography</span>
+          <span class="sk-eng-tag">Full Website</span>
+          <span class="sk-eng-tag">Brand Guidelines</span>
+        </div>
+      </div>
+      <div class="sk-eng-arrow-col">
+        <span class="sk-eng-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- 04 -->
+    <a href="#engagement-04" class="sk-eng-row">
+      <div class="sk-eng-index">
+        <span class="num">04</span>
+        <span>[Tier IV]</span>
+      </div>
+      <div class="sk-eng-title-col">
+        <h3 class="sk-eng-title" data-title="The Automation Layer">The Automation Layer</h3>
+        <span class="sk-eng-codename"><span class="key">Codename //</span> Ghost</span>
+      </div>
+      <div class="sk-eng-desc-col">
+        <p class="sk-eng-desc">
+          Add-on for any tier above. <strong>Lead flows, follow-up sequences, and AI-powered intake</strong> that runs while you sleep. Built on n8n, Gmail, and custom AI workflows.
+        </p>
+        <div class="sk-eng-tags">
+          <span class="sk-eng-tag">n8n Workflows</span>
+          <span class="sk-eng-tag">AI Lead Qualification</span>
+          <span class="sk-eng-tag">Email Automation</span>
+          <span class="sk-eng-tag">CRM Sync</span>
+        </div>
+      </div>
+      <div class="sk-eng-arrow-col">
+        <span class="sk-eng-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="sk-eng-footer">
+    <span>[Note] // All engagements are <span class="accent">fixed-scope, fixed-fee</span></span>
+    <span>Currently accepting <span class="accent">2 projects // May 2026</span></span>
+  </div>
+
+</div>

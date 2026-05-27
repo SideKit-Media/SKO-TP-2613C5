@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SideKit — Final Section</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=Inter+Tight:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:         #f1efe9;
+      --ink-dim:     #6e6b65;
+      --ink-faint:   #3a3835;
+      --paper:       #0b0a08;
+      --paper-2:     #131210;
+      --accent:      #c97058;
+      --rule:        rgba(241, 239, 233, 0.18);
+      --rule-strong: rgba(241, 239, 233, 0.85);
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter Tight', sans-serif;
+    }
+
+    /* ─── SECTION SHELL ──────────────────────────────────────── */
+    .sk-final {
+      padding: 32px 56px 28px;
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(201,112,88,0.06), transparent 70%),
+        radial-gradient(ellipse 80% 40% at 20% 50%, rgba(201,112,88,0.025), transparent 60%);
+    }
+
+    /* grain overlay — matches hero */
+    .sk-final::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.5;
+      z-index: 0;
+    }
+
+    .sk-final > * { position: relative; z-index: 1; }
+
+    /* ─── TOPBAR ─────────────────────────────────────────────── */
+    .sk-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--rule-strong);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    .sk-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sk-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(201,112,88,0.6);
+      animation: sk-pulse 2.4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes sk-pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.35; }
+    }
+
+    .sk-topbar-right {
+      color: var(--ink);
+      font-weight: 500;
+      letter-spacing: 0.18em;
+    }
+
+    .sk-topbar-right .sep {
+      display: inline-block;
+      margin: 0 10px;
+      color: var(--ink-faint);
+    }
+
+    /* ─── MAIN GRID ──────────────────────────────────────────── */
+    .sk-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 64px;
+      align-items: center;
+      padding: 88px 0 72px;
+    }
+
+    /* ─── LEFT ───────────────────────────────────────────────── */
+    .sk-left {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      max-width: 640px;
+    }
+
+    .sk-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    .sk-eyebrow .bar {
+      width: 36px;
+      height: 1px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .sk-eyebrow .file-no { color: var(--accent); }
+
+    .sk-heading {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      font-size: 128px;
+      line-height: 0.9;
+      letter-spacing: -0.038em;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .sk-heading .bracket {
+      color: var(--ink-faint);
+      font-style: normal;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 200;
+      letter-spacing: -0.02em;
+    }
+
+    .sk-heading .italic { font-style: italic; }
+
+    .sk-heading .period {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .sk-sub {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      max-width: 520px;
+    }
+
+    .sk-sub-bracket {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--ink-faint);
+      font-size: 20px;
+      font-weight: 300;
+      flex-shrink: 0;
+    }
+
+    .sk-sub-text {
+      font-family: 'Instrument Serif', serif;
+      font-size: 24px;
+      line-height: 1.38;
+      color: var(--ink);
+      font-weight: 400;
+      letter-spacing: -0.005em;
+    }
+
+    .sk-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 4px;
+    }
+
+    .sk-cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 16px 28px;
+      border-radius: 2px;
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border: 1px solid var(--ink);
+      transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .sk-cta-primary:hover {
+      background: var(--accent);
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+
+    .sk-cta-primary .arrow {
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    .sk-cta-primary:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    .sk-cta-ghost {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      text-decoration: none;
+      padding-bottom: 3px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .sk-cta-ghost:hover {
+      color: var(--ink);
+      border-bottom-color: var(--rule-strong);
+    }
+
+    /* ─── RIGHT — MARQUEE ────────────────────────────────────── */
+    .sk-right {
+      position: relative;
+      height: 540px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sk-marquee-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+
+    .sk-marquee-track {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .sk-marquee-inner {
+      display: flex;
+      flex-direction: column;
+      animation: sk-vmarquee 24s linear infinite;
+    }
+
+    @keyframes sk-vmarquee {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-100%); }
+    }
+
+    .sk-marquee-item {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 46px;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      padding: 20px 0;
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule);
+      transition: color 0.35s ease;
+      will-change: opacity;
+    }
+
+    /* fade vignettes */
+    .sk-fade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 130px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .sk-fade.top {
+      top: 0;
+      background: linear-gradient(to bottom, var(--paper), transparent);
+    }
+
+    .sk-fade.bottom {
+      bottom: 0;
+      background: linear-gradient(to top, var(--paper), transparent);
+    }
+
+    /* ─── FOOTER RAIL ────────────────────────────────────────── */
+    .sk-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule-strong);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    .sk-foot .sep {
+      display: inline-block;
+      margin: 0 10px;
+      color: var(--ink-faint);
+    }
+
+    .sk-foot .muted { color: var(--ink-dim); }
+
+    /* ─── ENTRY ANIMATIONS ───────────────────────────────────── */
+    @keyframes sk-rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes sk-fade-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .sk-topbar  { animation: sk-fade-in 0.8s ease both; }
+    .sk-eyebrow { animation: sk-rise 0.9s ease both; animation-delay: 0.15s; }
+    .sk-heading { animation: sk-rise 1.1s cubic-bezier(0.2,0.8,0.2,1) both; animation-delay: 0.3s; }
+    .sk-sub     { animation: sk-rise 1s ease both; animation-delay: 0.55s; }
+    .sk-cta-row { animation: sk-rise 1s ease both; animation-delay: 0.72s; }
+    .sk-right   { animation: sk-fade-in 1.2s ease both; animation-delay: 0.45s; }
+    .sk-foot    { animation: sk-rise 1s ease both; animation-delay: 0.95s; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .sk-final { padding: 24px 24px 24px; }
+
+      .sk-main {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding: 56px 0 48px;
+      }
+
+      .sk-heading { font-size: 72px; }
+      .sk-sub-text { font-size: 19px; }
+
+      .sk-right { height: 380px; }
+      .sk-marquee-item { font-size: 30px; padding: 14px 0; }
+
+      .sk-cta-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .sk-foot {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<section class="sk-final">
+
+  <!-- TOP BAR -->
+  <div class="sk-topbar">
+    <div class="sk-topbar-left">
+      <span class="sk-dot"></span>
+      <span>[End of File // Next Move]</span>
+    </div>
+    <div class="sk-topbar-right">
+      SideKit<span class="sep">//</span>Dossier 04
+    </div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="sk-main">
+
+    <!-- LEFT -->
+    <div class="sk-left">
+      <div class="sk-eyebrow">
+        <span class="bar"></span>
+        <span>Closing</span>
+        <span class="file-no">// Section 04</span>
+      </div>
+
+      <h2 class="sk-heading">
+        <span class="bracket">[</span><span class="italic">One brief.<br>One build</span><span class="period">.</span><span class="bracket">]</span>
+      </h2>
+
+      <div class="sk-sub">
+        <span class="sk-sub-bracket">[</span>
+        <span class="sk-sub-text">No retainers. No drag.<br>Two slots open — May 2026.</span>
+        <span class="sk-sub-bracket">]</span>
+      </div>
+
+      <div class="sk-cta-row">
+        <a class="sk-cta-primary" href="#contact">
+          Initiate Brief <span class="arrow">→</span>
+        </a>
+        <a class="sk-cta-ghost" href="#work">See the work</a>
+      </div>
+    </div>
+
+    <!-- RIGHT — MARQUEE -->
+    <div class="sk-right" id="marqueeContainer">
+      <div class="sk-marquee-label">Built for ↓</div>
+      <div class="sk-marquee-track" id="marqueeTrack">
+        <div class="sk-marquee-inner" id="marqueePrimary">
+          <div class="sk-marquee-item">Real estate operators.</div>
+          <div class="sk-marquee-item">D2C founders.</div>
+          <div class="sk-marquee-item">Coaches who convert.</div>
+          <div class="sk-marquee-item">Consultants shipping offers.</div>
+          <div class="sk-marquee-item">Operators who hate retainers.</div>
+        </div>
+        <div class="sk-marquee-inner" aria-hidden="true">
+          <div class="sk-marquee-item">Real estate operators.</div>
+          <div class="sk-marquee-item">D2C founders.</div>
+          <div class="sk-marquee-item">Coaches who convert.</div>
+          <div class="sk-marquee-item">Consultants shipping offers.</div>
+          <div class="sk-marquee-item">Operators who hate retainers.</div>
+        </div>
+      </div>
+      <div class="sk-fade top"></div>
+      <div class="sk-fade bottom"></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER RAIL -->
+  <div class="sk-foot">
+    <span>SideKit<span class="sep">//</span>Est. 2024</span>
+    <span class="muted">Pune // IN — Available worldwide</span>
+    <span class="muted">EOF</span>
+  </div>
+
+</section>
+
+<script>
+  (function () {
+    const container = document.getElementById('marqueeContainer');
+    const track = document.getElementById('marqueeTrack');
+    if (!container || !track) return;
+
+    let raf;
+
+    function updateOpacity() {
+      const items = track.querySelectorAll('.sk-marquee-item');
+      const rect  = track.getBoundingClientRect();
+      const centerY = rect.top + rect.height / 2;
+
+      items.forEach(function (item) {
+        const r = item.getBoundingClientRect();
+        const itemCenterY = r.top + r.height / 2;
+        const distance    = Math.abs(centerY - itemCenterY);
+        const maxDist     = rect.height / 2;
+        const normalized  = Math.min(distance / maxDist, 1);
+
+        item.style.opacity = (1 - normalized * 0.82).toString();
+
+        // accent tint at center
+        if (normalized < 0.12) {
+          item.style.color = 'var(--accent)';
+        } else {
+          item.style.color = 'var(--ink)';
+        }
+      });
+
+      raf = requestAnimationFrame(updateOpacity);
+    }
+
+    raf = requestAnimationFrame(updateOpacity);
+  })();
+</script>
+
+</body>
+</html>
